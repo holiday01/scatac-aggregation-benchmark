@@ -125,3 +125,32 @@ for r in BM.itertuples():
 g = BL.groupby("method").argmax_agree_informative.agg(["min", "max", "count"])
 for m in g.index:
     print(f"  leave-one-donor-out {m:15} RNA agreement {g.loc[m, 'min']:.3f}-{g.loc[m, 'max']:.3f} ({int(g.loc[m, 'count'])} folds)")
+
+print("\n== survey of public datasets (analyses/geo_survey; plan in PLAN.md) ==")
+GS = adds / "geo_survey"
+SB = pd.read_csv(GS / "survey_benchmark.csv"); SB = SB[SB.method != "not_used"]
+sv = lambda m: SB[SB.method == m].set_index("matrix")
+sr, sc, sd = sv("raw_mean"), sv("cpm_mean"), sv("depth_matched")
+sratio = sr.top_share / sc.top_share
+n_series = sr.index.str.extract(r"(GSE\d+)")[0].nunique()
+print(f"  {len(sr)} matrices from {n_series} series, {int(sr.n_cells.sum()):,} cells, {int(sr.n_types.min())}-{int(sr.n_types.max())} groups"
+      f" | coverage spread {sr.coverage_spread.min():.2f}-{sr.coverage_spread.max():.2f}x (median {sr.coverage_spread.median():.2f});"
+      f" >= 2-fold in {int((sr.coverage_spread >= 2).sum())}, >= 3-fold in {int((sr.coverage_spread >= 3).sum())}")
+for mx in sr.sort_values("coverage_spread").index:
+    print(f"  {mx:36} spread {sr.loc[mx, 'coverage_spread']:.2f}x | top share raw {sr.loc[mx, 'top_share']*100:4.1f}%,"
+          f" CP10K {sc.loc[mx, 'top_share']*100:4.1f}%, coverage-matched {sd.loc[mx, 'top_share']*100:4.1f}% | raw/CP10K {sratio[mx]:.2f}")
+print(f"  raw > CP10K in {int((sr.top_share > sc.top_share).sum())}/{len(sr)}, raw > coverage-matched in "
+      f"{int((sr.top_share > sd.top_share.reindex(sr.index)).sum())}/{len(sr)}; raw/CP10K {sratio.min():.2f}-{sratio.max():.2f} (median {sratio.median():.2f})")
+print(f"  rho(coverage, share) > 0 in {int((sr.rho_coverage_share > 0).sum())} under the raw mean (median {sr.rho_coverage_share.median():+.2f}),"
+      f" {int((sc.rho_coverage_share > 0).sum())} under the CP10K mean (median {sc.rho_coverage_share.median():+.2f})")
+h1r, h1p = spearmanr(sr.coverage_spread, sratio, alternative="greater")
+h1all = spearmanr(pd.concat([sr.coverage_spread, FP.spread]), pd.concat([sratio, FP.ratio]))[0]
+k3 = sr.coverage_spread >= 3
+print(f"  pre-specified H1, spread vs raw/CP10K: Spearman rho {h1r:+.2f}, one-sided p {h1p:.2f} (n = {len(sr)});"
+      f" with the {len(FP)} matrices above {h1all:+.2f} | H2: median raw/CP10K {sratio[k3].median():.2f} at >= 3-fold, {sratio[~k3].median():.2f} below")
+print(f"  post hoc: raw-mean modal group = highest-mean-coverage group in {int(sr.top_is_deepest_by_mean_posthoc.sum())}/{len(sr)},"
+      f" highest-median group in {int(sr.top_is_deepest.sum())}/{len(sr)}")
+TT = pd.read_csv(GS / "survey_tails_posthoc.csv").groupby(["matrix", "source"]).mean_over_median.max().unstack("source")
+print("  post hoc: largest within-group mean / median coverage (deposited or fragment coverage | depositors' fragment counts)")
+for mx, r in TT.iterrows():
+    print(f"    {mx:36} {r['coverage']:6.2f} | {r.get('coverage_fragments', float('nan')):6.2f}")

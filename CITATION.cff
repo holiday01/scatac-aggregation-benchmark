@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or these result tables, please cite the archived release below."
 type: software
 title: "scatac-aggregation-benchmark: code and result tables for a benchmark of aggregation scales for single-cell ATAC-seq gene activity"
-version: "1.0.1"
+version: "1.1.0"
 doi: 10.5281/zenodo.24136908
 identifiers:
   - type: doi
@@ -20,8 +20,9 @@ abstract: >-
   single-cell ATAC-seq: raw, z-scaled and log-normalized means, pooled counts per
   million, the mean of counts per 10,000 and a coverage-matched control, evaluated
   on three cancer-associated datasets, 26 non-tumor tissues of a chromatin
-  accessibility atlas and three matched RNA-ATAC datasets. No data files are stored;
-  accessions and checksums are listed in data/.
+  accessibility atlas and three matched RNA-ATAC datasets, and on nine matrices from five
+  further public studies in a survey planned before its data were analysed. No data files
+  are stored; accessions and checksums are listed in data/.
 keywords:
   - single-cell ATAC-seq
   - gene activity

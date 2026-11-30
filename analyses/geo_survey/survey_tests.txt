@@ -1,0 +1,19 @@
+survey matrices used: 9
+H1 survey: Spearman rho +0.183, one-sided p 0.3184 (n = 9)
+H1 pooled with the manuscript's 63: rho +0.498, one-sided p 4.169e-06 (n = 72)
+H2 spread >= 2: 7/9 matrices; inflation median 2.47 vs 2.94 below
+H2 spread >= 3: 6/9 matrices; inflation median 3.31 vs 2.39 below
+                             matrix  coverage_spread  cpm_mean  raw_mean  inflation
+          B3_GSE149683_fetal_spleen            1.243     0.269     0.641      2.386
+      B3_GSE149683_fetal_cerebellum            1.530     0.270     0.944      3.499
+            A2_GSE140203_mouse_skin            2.056     0.095     0.152      1.600
+        B3_GSE149683_fetal_pancreas            3.758     0.182     0.973      5.360
+B1b_GSE162170_fetal_cortex_multiome            4.022     0.150     0.623      4.162
+           B2_GSE165837_adult_heart            4.469     0.181     0.435      2.411
+  B1a_GSE162170_fetal_cortex_scATAC            4.983     0.171     0.225      1.312
+         B3_GSE149683_fetal_stomach            5.016     0.176     0.978      5.548
+         A1_GSE129785_hematopoiesis            5.472     0.094     0.233      2.466
+
+POST HOC (added after the Tier B read-outs; not part of the registered tests):
+raw-mean modal type = highest median-coverage group in 2/9, = highest mean-coverage group in 7/9
+Spearman spread (group means) vs inflation: rho +0.417, one-sided p 0.1323 (n = 9)

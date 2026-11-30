@@ -33,6 +33,11 @@ data/       accessions and checksums (no data files are stored here)
 | 10x `human_brain_3k` | brain multiome | RNA and ATAC in the same nuclei, one donor, labels from RNA only |
 | GSE194122 (multiome) | bone marrow | ten donors, 13 batches; gene-activity matrix as deposited by its authors |
 | Zenodo [10.5281/zenodo.12571947](https://doi.org/10.5281/zenodo.12571947) | PBMC bulk ATAC-seq | five samples with flow-cytometry proportions (EPIC-ATAC study), used for real-bulk deconvolution |
+| GSE129785 (survey) | human hematopoiesis, 10x scATAC-seq | fragment files of the twelve hematopoiesis samples within the survey's size limit; depositors' cluster labels |
+| GSE140203 (survey) | mouse skin, SHARE-seq | GSM4156597 fragment file and cell-type labels |
+| GSE162170 (survey) | human fetal cortex, 10x scATAC-seq and Multiome | deposited peak counts and cluster labels (RNA-derived for the Multiome cells) |
+| GSE165837 (survey) | human adult heart, snATAC-seq | deposited peak matrix and cluster labels |
+| GSE149683 (survey) | human fetal cerebellum, pancreas, spleen and stomach, sci-ATAC-seq3 | deposited Seurat objects (gene-level counts) and the metadata of cells kept after the depositors' doublet filtering |
 
 Marker genes for `analyses/independent_markers/` come from CellTypist models (celltypist 1.7.1)
 trained on independent atlases; see that folder's REPORT.md.
@@ -62,6 +67,8 @@ python3 tools/report_numbers.py                  # recomputes and prints every r
 python3 analyses/independent_markers/01_independent_markers.py      # markers from independent atlases
 python3 analyses/rna_sensitivity/01_rna_reference_sensitivity.py   # RNA reference variants; RNA vs ATAC
 python3 analyses/real_bulk/01_real_bulk_deconvolution.py           # real bulk with flow cytometry
+# survey of public datasets (download, matrices, read-outs): run order in analyses/geo_survey/REPORT.md
+python3 tools/make_figures_v2.py 5                                 # one figure only (here Figure 5)
 ```
 
 Data paths: scripts read the downloaded data under `/mnt/10t/scrna_atac/data` (path constants
@@ -87,6 +94,10 @@ nulls, 0–2 for the controlled depth series.
   cells; in the bone-marrow multiome one donor is left out at a time.
 - The non-tumor tissues are aggregated one tissue at a time with the depositors'
   cell-type labels; cell types with fewer than 100 cells in a tissue are dropped.
+- The survey (`analyses/geo_survey/`) follows a plan written before its data were analysed
+  (`PLAN.md`); it uses the depositors' labels, and for its deposited count matrices per-cell
+  coverage is the total deposited count. Analyses added after its first results are marked
+  post hoc.
 - The bone-marrow gene-activity matrix is the one deposited by its authors. It is
   stored log-normalized, and the integer counts are recovered exactly from it
   (see `analyses/normal_tissues/README.md`).

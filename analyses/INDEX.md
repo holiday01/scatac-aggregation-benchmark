@@ -15,3 +15,4 @@ functions are imported from `tools/benchmark_aggregation.py` throughout.
 | `independent_markers/` | marker concordance with markers from independent atlases |
 | `rna_sensitivity/` | RNA reference variants; the same comparison on RNA from the same nuclei |
 | `real_bulk/` | deconvolution of real bulk ATAC-seq with flow-cytometry proportions |
+| `geo_survey/` | coverage spread and the raw-mean excess in nine public matrices from five further studies (plan fixed before the data were analysed) |

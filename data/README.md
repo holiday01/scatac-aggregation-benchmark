@@ -11,6 +11,12 @@ No data files are stored in this repository. Everything analysed is public.
 | [GSE184462](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE184462) | the 72 per-sample `*_fragments.bed.gz` files and `GSE184462_metadata.tsv.gz` (adult cells only); file sizes were checked against the GEO file list |
 | 10x Genomics `human_brain_3k` | `filtered_feature_bc_matrix.h5` and `atac_fragments.tsv.gz` (+ index) |
 | [GSE194122](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE194122) | `GSE194122_openproblems_neurips2021_multiome_BMMC_processed.h5ad.gz` (RNA counts, deposited ATAC gene activity, cell annotations) |
+| [GSE129785](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE129785) (survey) | `GSE129785_scATAC-Hematopoiesis-All.cell_barcodes.txt.gz` and the fragment files of the twelve hematopoiesis samples GSM3722015, GSM3722026-GSM3722033, GSM3722036-GSM3722038 |
+| [GSE140203](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE140203) (survey) | `GSM4156597_skin.late.anagen.atac.fragments.bed.gz` and `GSM4156597_skin_celltype.txt.gz` (mouse skin, SHARE-seq) |
+| [GSE162170](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE162170) (survey) | scATAC-seq and Multiome ATAC peak counts, consensus peaks, cell metadata and Multiome cluster names |
+| [GSE165837](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE165837) (survey) | `GSE165837_CARE_ATAC_merged_*` matrix, features, barcodes and UMAP cluster labels |
+| [GSE149683](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149683) (survey) | Seurat objects GSM4508929 (cerebellum), GSM4508938 (pancreas), GSM4508940 (spleen), GSM4508941 (stomach) and the metadata of cells after doublet filtering |
+| GENCODE vM25, v38lift37 (survey) | mouse annotation and GRCh37 mapping of release 38 |
 | [Zenodo 10.5281/zenodo.12571947](https://doi.org/10.5281/zenodo.12571947) (CC BY 4.0) | `PBMC_counts.txt` and `PBMC_cell_fractions.txt` (EPIC-ATAC PBMC bulk ATAC-seq with flow cytometry), into `data/raw/epic_atac_pbmc_bulk/` |
 | CellTypist models (celltypist 1.7.1) | Immune_All_Low, Adult_Human_PrefrontalCortex, Healthy_Human_Liver, Human_Colorectal_Cancer, Human_Lung_Atlas |
 

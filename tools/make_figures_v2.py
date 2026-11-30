@@ -1,4 +1,4 @@
-"""Display figures 1-4. Reads only existing result tables; recomputes nothing.
+"""Display figures 1-5. Reads only existing result tables; recomputes nothing.
 
 Shared style: 7.5 in wide (default) or 170 mm (FIG_PROFILE=bmc), 600 dpi, no text below 7 pt at final
 size, one color and marker per aggregation strategy across all figures.
@@ -8,6 +8,10 @@ size, one color and marker per aggregation strategy across all figures.
   fig2_depth_spread.png    analyses/depth_spread/depth_spread_{summary,results,by_type}.csv
   fig3_multiome.png        analyses/multiome/multiome_{benchmark,annotation_repeats,rna_truth_share}.csv
   fig4_normal_tissues.png  analyses/normal_tissues/*.csv and the above
+  fig5_geo_survey.png      analyses/geo_survey/survey_benchmark.csv and
+                           analyses/normal_tissues/fig_normal_tissues_data.csv
+
+Run all:  python make_figures_v2.py      one figure:  python make_figures_v2.py 5
 
 Supersedes tools/make_revision_figures.py and the per-analysis figure scripts for the display figures.
 """
@@ -28,9 +32,9 @@ ADD = ROOT / "analyses"
 PROFILE = os.environ.get("FIG_PROFILE", "wide")
 DPI = 600
 if PROFILE == "bmc":
-    W, OUT, HEIGHT = 170 / 25.4, ROOT / "figures_ec", {1: 7.3, 2: 5.9, 3: 5.6, 4: 7.7}
+    W, OUT, HEIGHT = 170 / 25.4, ROOT / "figures_ec", {1: 7.3, 2: 5.9, 3: 5.6, 4: 7.7, 5: 4.0}
 else:
-    W, OUT, HEIGHT = 7.5, ROOT / "figures", {1: 7.6, 2: 6.2, 3: 5.6, 4: 8.7}
+    W, OUT, HEIGHT = 7.5, ROOT / "figures", {1: 7.6, 2: 6.2, 3: 5.6, 4: 8.7, 5: 4.0}
 OUT.mkdir(exist_ok=True)
 
 plt.rcParams.update({
@@ -382,5 +386,93 @@ def fig4():
     print(f"fig4: panel C Spearman rho {rho:+.3f} over {len(P)} matrices")
 
 
+# ═════════════════════════════════════════════════════════════════════ Fig 5
+SURVEY_NAME = {  # matrix -> (row label, protocol); species is human unless stated
+    "A1_GSE129785_hematopoiesis": ("hematopoiesis", "10x scATAC"),
+    "A2_GSE140203_mouse_skin": ("skin, mouse", "SHARE-seq"),
+    "B1a_GSE162170_fetal_cortex_scATAC": ("fetal cortex", "10x scATAC"),
+    "B1b_GSE162170_fetal_cortex_multiome": ("fetal cortex", "10x Multiome"),
+    "B2_GSE165837_adult_heart": ("adult heart", "snATAC-seq"),
+    "B3_GSE149683_fetal_cerebellum": ("fetal cerebellum", "sci-ATAC-seq3"),
+    "B3_GSE149683_fetal_pancreas": ("fetal pancreas", "sci-ATAC-seq3"),
+    "B3_GSE149683_fetal_spleen": ("fetal spleen", "sci-ATAC-seq3"),
+    "B3_GSE149683_fetal_stomach": ("fetal stomach", "sci-ATAC-seq3"),
+}
+PROTO_COL = {"10x scATAC": "#1b7837", "SHARE-seq": "#c51b7d", "10x Multiome": "#2166ac", "snATAC-seq": "#e08214",
+             "sci-ATAC-seq3": "#542788"}
+
+
+def fig5():
+    R = pd.read_csv(ADD / "geo_survey" / "survey_benchmark.csv")
+    R = R[R.method != "not_used"]
+    assert set(R.matrix) == set(SURVEY_NAME), set(R.matrix) ^ set(SURVEY_NAME)
+    OLD = pd.read_csv(ADD / "normal_tissues" / "fig_normal_tissues_data.csv")
+    MSET = ["raw_mean", "lognorm_mean", "cpm_mean", "depth_matched"]
+    S = R.set_index(["matrix", "method"])
+    order = R[R.method == "raw_mean"].sort_values("coverage_spread").matrix.tolist()
+
+    H = HEIGHT[5]
+    fig = plt.figure(figsize=(W, H), layout="constrained")
+    fig.get_layout_engine().set(w_pad=0.04, h_pad=0.05, wspace=0.06)
+    gs = fig.add_gridspec(1, 2, width_ratios=[1.15, 1.0])
+
+    # A: top share per survey matrix under four strategies
+    ax = fig.add_subplot(gs[0, 0])
+    for y, mx in enumerate(order):
+        vals = [S.loc[(mx, m), "top_share"] * 100 for m in MSET]
+        ax.plot([min(vals), max(vals)], [y, y], color="#cfcfcf", lw=1.1, zorder=1)
+        ax.plot([S.loc[(mx, "raw_mean"), "uniform_share"] * 100], [y], marker="|", color="#444444", ms=6, mew=1.0, zorder=2)
+        for m, v in zip(MSET, vals):
+            ax.plot([v], [y], MRK[m], color=COL[m], ms=5, mec="white", mew=0.5, zorder=3, label=LAB[m] if y == 0 else None)
+    ax.set_yticks(range(len(order)))
+    ax.set_yticklabels([f"{SURVEY_NAME[o][0]}, {SURVEY_NAME[o][1]} ({S.loc[(o, 'raw_mean'), 'coverage_spread']:.1f}×, "
+                        f"{int(S.loc[(o, 'raw_mean'), 'n_types'])})" for o in order], fontsize=7.2)
+    for t, o in zip(ax.get_yticklabels(), order):
+        t.set_color(PROTO_COL[SURVEY_NAME[o][1]])
+    ax.set_ylim(-0.7, len(order) - 0.3); ax.set_xlim(0, 100)
+    ax.set_xlabel("top share (%)")
+    n_studies = R.matrix.str.extract(r"(GSE\d+)")[0].nunique()
+    ax.set_title(f"A  {len(order)} public matrices, {n_studies} studies")
+    ax.grid(True, axis="x", **GRID); ax.set_axisbelow(True)
+    h, l = ax.get_legend_handles_labels()
+    h.append(Line2D([], [], marker="|", color="#444444", ls="", ms=6, mew=1.0)); l.append("uniform share, 1/k")
+    fig.legend(h, l, loc="outside upper center", ncol=5, handletextpad=0.3, columnspacing=1.4)
+
+    # B: raw / CP10K ratio against coverage spread, survey on top of the study's 63 matrices
+    ax = fig.add_subplot(gs[0, 1])
+    U = R[R.method.isin(["raw_mean", "cpm_mean"])].pivot(index="matrix", columns="method", values="top_share")
+    U["ratio"] = U.raw_mean / U.cpm_mean
+    U["spread"] = R[R.method == "raw_mean"].set_index("matrix").coverage_spread
+    U["tier"] = R[R.method == "raw_mean"].set_index("matrix").tier
+    ax.scatter(OLD.spread, OLD.ratio, s=14, marker="o", color="#bdbdbd", edgecolor="white", linewidth=0.3, zorder=2)
+    for mx, r in U.iterrows():
+        ax.scatter([r.spread], [r.ratio], s=34, marker="o" if r.tier == "A" else "s", color=PROTO_COL[SURVEY_NAME[mx][1]],
+                   edgecolor="black", linewidth=0.5, zorder=4)
+    ax.axhline(1, color="#333333", lw=0.7, ls="--")
+    ax.set_xscale("log"); ax.set_xticks([1, 2, 5, 10, 20, 40]); ax.set_xticklabels(["1", "2", "5", "10", "20", "40"])
+    ax.tick_params(axis="x", which="minor", bottom=False)
+    ax.set_ylim(0.6, 7.4)
+    ax.set_xlabel("coverage spread (fold)")
+    ax.set_ylabel("raw-mean / CP10K top share")
+    ax.set_title("B  Raw-mean excess")
+    r_s = spearmanr(U.spread, U.ratio)[0]
+    r_all = spearmanr(np.r_[U.spread, OLD.spread], np.r_[U.ratio, OLD.ratio])[0]
+    ax.text(0.03, 0.97, f"survey: ρ = {r_s:+.2f}, {len(U)} matrices\nwith the study's {len(OLD)}: ρ = {r_all:+.2f}",
+            transform=ax.transAxes, ha="left", va="top", fontsize=7.2)
+    hp = [Line2D([], [], marker="s", color=c, ls="", ms=5) for c in PROTO_COL.values()]
+    lp = list(PROTO_COL)
+    hp += [Line2D([], [], marker="o", color="#333333", ls="", ms=4.5, mfc="none", mew=0.8),
+           Line2D([], [], marker="s", color="#333333", ls="", ms=4.5, mfc="none", mew=0.8),
+           Line2D([], [], marker="o", color="#bdbdbd", ls="", ms=4.5)]
+    lp += ["fragments", "deposited counts", f"this study ({len(OLD)})"]
+    fig.legend(hp, lp, loc="outside lower center", ncol=4, handletextpad=0.3, columnspacing=1.4, labelspacing=0.3)
+    ax.grid(True, **GRID); ax.set_axisbelow(True)
+    save(fig, "fig5_geo_survey.png", H)
+    print(f"fig5: survey rho {r_s:+.3f} (n={len(U)}), pooled {r_all:+.3f} (n={len(U) + len(OLD)})")
+
+
 if __name__ == "__main__":
-    fig1(); fig2(); fig3(); fig4()
+    import sys
+    todo = sys.argv[1:] or ["1", "2", "3", "4", "5"]
+    for k in todo:
+        globals()[f"fig{k}"]()
