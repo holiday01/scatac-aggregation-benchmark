@@ -13,13 +13,48 @@ the tables below.
 
 ```
 tools/      matrix construction, benchmark, supplementary analyses, figure generation,
-            and report_numbers.py, which recomputes every reported quantity
+            report_numbers.py, which recomputes every reported quantity, and
+            aggregation_checks.py, the two checks as a reusable function
+tests/      synthetic tests of aggregation_checks.py
 scripts/    gene-activity matrix construction from the deposited GEO files
 results/    derived tables that every reported number is computed from,
             including results/revision/
 analyses/   supporting analyses, each with its scripts, tables and a REPORT.md
 data/       accessions and checksums (no data files are stored here)
 ```
+
+## Checking your own matrix
+
+`tools/aggregation_checks.py` runs the two checks of the article on any labelled single-cell
+matrix (cells x genes; counts or non-negative scores, not a scaled matrix):
+
+1. **top share**: the share of genes whose maximum over cell types falls in the type holding the
+   most maxima, read against the uniform share 1/k and against where that type ranks in per-cell
+   coverage, by median and by mean;
+2. **marker panel**: how many markers peak in their own cell type, against a permutation null.
+
+Both are reported for the raw, log-normalized, CP10K and pooled-CPM means and, for integer
+counts, a coverage-matched control, so the difference from the linear-scale references shows how
+much of the pattern follows coverage.
+
+```bash
+python3 tools/aggregation_checks.py matrix.h5ad --labels cell_type --coverage n_fragment \
+    --markers markers.csv --min-cells 100 --out mycheck
+```
+
+```python
+import sys; sys.path.insert(0, "tools")
+from aggregation_checks import run_checks, checks_from_anndata
+rep = run_checks(X, labels, genes=genes, markers={"CD3E": "T cell", "MS4A1": "B cell"}, coverage=n_fragments)
+print(rep.summary())          # rep.table, rep.coverage, rep.markers are data frames
+```
+
+`markers.csv` has columns `gene,target`; a target may list several types separated by `|`.
+Coverage defaults to the row sums of the matrix; fragments per cell are better where available.
+The function needs numpy, scipy and pandas (anndata for the command line).
+`tools/verify_aggregation_checks.py` shows that it reproduces `results/benchmark_aggregation.csv`
+and `analyses/geo_survey/survey_benchmark.csv`; `tests/test_aggregation_checks.py` holds
+synthetic tests (`python3 tests/test_aggregation_checks.py`).
 
 ## Datasets
 

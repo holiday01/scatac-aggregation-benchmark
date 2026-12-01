@@ -1,5 +1,20 @@
 # Changelog
 
+## 1.2.0 — 2026-11-30
+
+The two checks of the article as a reusable function; analysis code and result tables unchanged.
+
+- `tools/aggregation_checks.py`: top share against 1/k and against the coverage rank (median and
+  mean) of the modal-argmax type, and a marker panel against a permutation null, for the raw,
+  log-normalized, CP10K and pooled-CPM means and the coverage-matched control; Python function
+  and command line.
+- `tools/verify_aggregation_checks.py`: reproduces the top shares, modal types, coverage ranks and
+  marker counts of `results/benchmark_aggregation.csv` (six matrices and the negative control) and
+  `analyses/geo_survey/survey_benchmark.csv` (nine matrices) exactly, and their permutation p-values
+  and coverage-matched shares closely.
+- `tests/test_aggregation_checks.py`: synthetic tests.
+- README: "Checking your own matrix".
+
 ## 1.1.0 — 2026-11-30
 
 Survey of public datasets added; the code and result tables of 1.0.1 are unchanged.
