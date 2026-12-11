@@ -20,6 +20,9 @@ functions are imported from `tools/benchmark_aggregation.py` throughout.
 | `ga_definitions/` | four gene-activity definitions compared against RNA (plan fixed before running); the deposited bone-marrow matrix against matrices rebuilt from peaks (post hoc); a circular upper bound from peak links learned on RNA (not reported in the article) |
 | `gwas_celltype/` | to which bone-marrow cell types the genes of blood-cell traits map under each strategy, with height and random gene sets as negative controls (plan fixed before the associations were retrieved) |
 | `error_decomposition/` | where errors in assigning genes to cell types come from (plan fixed before running; not reported in the article); its `edlib.py` is shared with `ga_definitions/` |
+| `tie_sensitivity/` | whether breaking ties in the per-gene maximum by the first type moves any reported top share, modal type or agreement with RNA (post hoc; 69 matrices) |
+| `count_recovery/` | whether the integer counts recovered from the deposited bone-marrow matrix could be a fraction of the true counts in some cells (recovered row sum against deposited fragment counts; post hoc) |
+| `donor_level/` | whether linear-scale normalization raises agreement with RNA in each of the ten bone-marrow donors analyzed alone, with its own types, RNA reference and informative genes (plan fixed before running) |
 
 The four folders above were written on the author's server under `apbc2026/journal_version/<folder>/`.
 Their `PLAN.md`, `PLAN_FROZEN`, `REPORT.md` and logs are kept unchanged (the SHA-256 of each plan is

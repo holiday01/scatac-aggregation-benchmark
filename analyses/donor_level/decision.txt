@@ -1,0 +1,6 @@
+donors analyzed: 10
+primary: CP10K mean > raw mean in 10/10; pooled CPM > raw mean in 10/10 -> SUPPORTED
+normoblast (donors with >= 20 normoblasts: 7): CP10K share above RNA share in 7; CP10K share 0.099-0.168, RNA 0.026-0.097
+non-linear (CP10K -> log mean): median 0.340, range 0.267-0.528
+scaling (raw -> pooled CPM): median 0.698, range 0.555-0.762
+weighting (pooled CPM -> CP10K): median 0.367, range 0.299-0.449

@@ -1,0 +1,21 @@
+[07:54:22] donor 10886: 6727 cells, 20 types, 1037 informative; agreement raw 0.149 log 0.276 pooled 0.308 CP10K 0.316
+[07:54:23] donor 11466: 1723 cells, 14 types, 1189 informative; agreement raw 0.199 log 0.373 pooled 0.362 CP10K 0.344
+[07:54:26] donor 12710: 6111 cells, 17 types, 907 informative; agreement raw 0.209 log 0.401 pooled 0.464 CP10K 0.441
+[07:54:28] donor 13272: 4306 cells, 17 types, 905 informative; agreement raw 0.209 log 0.455 pooled 0.528 CP10K 0.505
+[07:54:38] donor 15078: 18467 cells, 21 types, 1011 informative; agreement raw 0.189 log 0.455 pooled 0.488 CP10K 0.497
+[07:54:41] donor 16710: 4844 cells, 13 types, 1411 informative; agreement raw 0.318 log 0.428 pooled 0.431 CP10K 0.399
+[07:54:46] donor 18303: 8604 cells, 21 types, 955 informative; agreement raw 0.155 log 0.446 pooled 0.453 CP10K 0.463
+[07:54:52] donor 19593: 9876 cells, 19 types, 1025 informative; agreement raw 0.223 log 0.395 pooled 0.455 CP10K 0.446
+[07:54:52] donor 28045: 1592 cells, 13 types, 1296 informative; agreement raw 0.184 log 0.356 pooled 0.405 CP10K 0.387
+[07:54:57] donor 28483: 6768 cells, 20 types, 1098 informative; agreement raw 0.194 log 0.440 pooled 0.508 CP10K 0.492
+               comparison  donors  wins  ties  median_diff  ci_lo  ci_hi  min_diff  max_diff  sign_p  wilcoxon_p
+      cpm_mean - raw_mean      10    10     0       0.2270 0.1678 0.3019    0.0808    0.3079  0.0010      0.0010
+pseudobulk_cpm - raw_mean      10    10     0       0.2430 0.1623 0.3063    0.1127    0.3193  0.0010      0.0010
+  cpm_mean - lognorm_mean      10     8     0       0.0401 0.0007 0.0497   -0.0291    0.0519  0.0547      0.0098
+ depth_matched - raw_mean      10    10     0       0.2056 0.1478 0.2630    0.0751    0.2888  0.0010      0.0010
+donors analyzed: 10
+primary: CP10K mean > raw mean in 10/10; pooled CPM > raw mean in 10/10 -> SUPPORTED
+normoblast (donors with >= 20 normoblasts: 7): CP10K share above RNA share in 7; CP10K share 0.099-0.168, RNA 0.026-0.097
+non-linear (CP10K -> log mean): median 0.340, range 0.267-0.528
+scaling (raw -> pooled CPM): median 0.698, range 0.555-0.762
+weighting (pooled CPM -> CP10K): median 0.367, range 0.299-0.449

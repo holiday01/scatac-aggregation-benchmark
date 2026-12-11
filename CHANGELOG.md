@@ -1,5 +1,21 @@
 # Changelog
 
+## 1.3.1 — 2026-12-11
+
+Three supporting analyses for the bone-marrow and argmax read-outs; earlier code and result tables unchanged.
+
+- `analyses/donor_level/`: each of the ten bone-marrow donors analyzed alone, with its own cell types,
+  RNA reference and RNA-informative genes (plan fixed before running; decision: supported, the CP10K
+  mean and pooled CPM above the raw mean in 10 of 10 donors); `validate.py` reproduces every value with
+  a separate implementation.
+- `analyses/tie_sensitivity/`: ties in the per-gene maximum broken fractionally or excluded instead of
+  by the first type, over 69 matrices (post hoc); no top share moved by more than 0.15 percentage points
+  under the aggregation strategies.
+- `analyses/count_recovery/`: recovered bone-marrow row sums against the deposited fragment counts
+  (post hoc); no group of cells recovered at one half or one third of their counts.
+- Data paths in these folders resolve under `$SCRNA_ATAC_BASE`; `analyses/INDEX.md`, CITATION.cff and
+  .zenodo.json updated.
+
 ## 1.3.0 — 2026-12-11
 
 Analyses of the practical-guide version of the article; earlier code and result tables unchanged.
