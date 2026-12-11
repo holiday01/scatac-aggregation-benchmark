@@ -1,6 +1,7 @@
 # Data
 
-No data files are stored in this repository. Everything analysed is public.
+No data files are stored in this repository, except the table of GWAS Catalog associations used
+for the trait-gene mapping (`analyses/gwas_celltype/gwas/`, 1.7 MB). Everything analysed is public.
 
 | accession | files used |
 |---|---|
@@ -18,6 +19,7 @@ No data files are stored in this repository. Everything analysed is public.
 | [GSE149683](https://www.ncbi.nlm.nih.gov/geo/query/acc.cgi?acc=GSE149683) (survey) | Seurat objects GSM4508929 (cerebellum), GSM4508938 (pancreas), GSM4508940 (spleen), GSM4508941 (stomach) and the metadata of cells after doublet filtering |
 | GENCODE vM25, v38lift37 (survey) | mouse annotation and GRCh37 mapping of release 38 |
 | [Zenodo 10.5281/zenodo.12571947](https://doi.org/10.5281/zenodo.12571947) (CC BY 4.0) | `PBMC_counts.txt` and `PBMC_cell_fractions.txt` (EPIC-ATAC PBMC bulk ATAC-seq with flow cytometry), into `data/raw/epic_atac_pbmc_bulk/` |
+| [GWAS Catalog](https://www.ebi.ac.uk/gwas/) (trait-gene mapping) | associations of GCST90002379–GCST90002407 (29 blood-cell traits, UK Biobank) and GCST90245843 (height), REST API v2, retrieved 2026-12-03; stored as `analyses/gwas_celltype/gwas/associations.tsv` (see `SOURCE.md` there) |
 | CellTypist models (celltypist 1.7.1) | Immune_All_Low, Adult_Human_PrefrontalCortex, Healthy_Human_Liver, Human_Colorectal_Cancer, Human_Lung_Atlas |
 
 Scripts resolve paths from `$SCRNA_ATAC_BASE` (default `/mnt/10t/scrna_atac`).

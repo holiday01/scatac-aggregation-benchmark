@@ -1,0 +1,4 @@
+H-A_A1_primary: NOT SUPPORTED  correct={'raw_mean': 3, 'cpm_mean': 3, 'pseudobulk_cpm': 3}  LODO wins={'cpm_mean': 0, 'pseudobulk_cpm': 0}
+H-A_A2_secondary: SUPPORTED  correct={'raw_mean': 2, 'cpm_mean': 4, 'pseudobulk_cpm': 4}  LODO wins={'cpm_mean': 10, 'pseudobulk_cpm': 10}
+H-B_A1_secondary: SUPPORTED  correct={'lognorm_mean': 2, 'cpm_mean': 3}  LODO wins={'cpm_mean': 8}
+sensitivity_H-A_A1_without_E: NOT SUPPORTED  correct={'raw_mean': 2, 'cpm_mean': 2, 'pseudobulk_cpm': 2}  LODO wins={'cpm_mean': 0, 'pseudobulk_cpm': 0}

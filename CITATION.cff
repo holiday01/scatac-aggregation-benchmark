@@ -2,7 +2,7 @@ cff-version: 1.2.0
 message: "If you use this code or these result tables, please cite the archived release below."
 type: software
 title: "scatac-aggregation-benchmark: code and result tables for a benchmark of aggregation scales for single-cell ATAC-seq gene activity"
-version: "1.2.0"
+version: "1.3.0"
 doi: 10.5281/zenodo.24136908
 identifiers:
   - type: doi
@@ -21,8 +21,11 @@ abstract: >-
   million, the mean of counts per 10,000 and a coverage-matched control, evaluated
   on three cancer-associated datasets, 26 non-tumor tissues of a chromatin
   accessibility atlas and three matched RNA-ATAC datasets, and on nine matrices from five
-  further public studies in a survey planned before its data were analysed. No data files
-  are stored; accessions and checksums are listed in data/. The two checks proposed in the
+  further public studies in a survey planned before its data were analysed, with analyses
+  fixed in advance of depth dependence, gene-activity definitions and the mapping of
+  blood-cell trait genes to bone-marrow cell types. Apart from the GWAS Catalog
+  associations used for that mapping, no data files are stored; accessions and checksums
+  are listed in data/. The two checks proposed in the
   article are provided as a function (tools/aggregation_checks.py).
 keywords:
   - single-cell ATAC-seq

@@ -1,0 +1,47 @@
+ok test_profiles
+ok test_subsample
+ok test_marker_items
+ok test_two_way
+ok test_half_diff
+ok test_mcfadden
+ok test_boot
+[13:40:30] HCC: 12029 cells, 6 types, 22 genes, panel 22
+[13:40:31] HCC done (1s)
+[13:40:32] COAD: 39398 cells, 8 types, 41 genes, panel 41
+[13:40:35] COAD done (4s)
+[13:40:48] NSCLC: 58112 cells, 6 types, 36 genes, panel 36
+[13:40:48] NSCLC done (13s)
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[13:40:53] PBMC: 11209 cells, 8 types, 11923 genes, panel 51
+[13:41:02] PBMC done (13s)
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[13:41:04] brain: 2901 cells, 5 types, 14892 genes, panel 38
+[13:41:09] brain done (7s)
+[13:42:06] bone_marrow: 69249 cells, 22 types, 10507 genes, panel 0
+[13:42:54] bone_marrow done (105s)
+[13:42:54] done
+    dataset   method          metric  acc_100      gain   gain_lo  gain_hi  plateau  depth_half_diff  depth_lo  depth_hi  low_types_worst  d3_explained     d3_lo    d3_hi  label_gain  label_lo  label_hi  label_control_max  VARIANCE UPSTREAM LABEL          dominant
+        HCC cpm_mean marker_recovery 0.863636  0.000000  0.000000 0.000000     True        -0.116667 -0.400000  0.166667            False           NaN       NaN      NaN         NaN       NaN       NaN                NaN     False      n/t   n/t none (unresolved)
+       COAD cpm_mean marker_recovery 0.243902 -0.019512 -0.073171 0.029268     True        -0.222222 -0.444444  0.000000            False           NaN       NaN      NaN    0.356098  0.147154  0.571545           0.422764     False      n/t False none (unresolved)
+      NSCLC cpm_mean marker_recovery 0.638889 -0.005556 -0.033333 0.016667     True         0.500000  0.333333  0.666667             True           NaN       NaN      NaN    0.361111  0.194444  0.527778           0.361111     False      n/t False none (unresolved)
+       PBMC cpm_mean rna_consistency 0.632287  0.029746  0.017489 0.042302    False        -0.059558 -0.128412  0.013197            False     -0.002112 -0.007660 0.003141         NaN       NaN       NaN                NaN     False    False   n/t none (unresolved)
+      brain cpm_mean rna_consistency 0.702773  0.005430 -0.000696 0.011901     True         0.033798 -0.005756  0.071487            False      0.040616  0.027707 0.054053         NaN       NaN       NaN                NaN     False    False   n/t none (unresolved)
+bone_marrow cpm_mean rna_consistency 0.536215  0.014953  0.002336 0.027570    False        -0.104033 -0.204563 -0.000145            False      0.043137  0.016623 0.067679         NaN       NaN       NaN                NaN     False    False   n/t none (unresolved)
+
+fired rules: 0/6; fewer than half of the datasets have a fired rule: no new algorithm recommended
+sensitivity (dominant by method):
+method                cpm_mean     pseudobulk_cpm           raw_mean
+dataset                                                             
+COAD         none (unresolved)  none (unresolved)  none (unresolved)
+HCC          none (unresolved)  none (unresolved)  none (unresolved)
+NSCLC        none (unresolved)              LABEL  none (unresolved)
+PBMC         none (unresolved)  none (unresolved)  none (unresolved)
+bone_marrow  none (unresolved)  none (unresolved)  none (unresolved)
+brain        none (unresolved)  none (unresolved)  none (unresolved)
+

@@ -1,0 +1,112 @@
+ok test_global_alpha
+ok test_poisson_loglin_recovers_alpha
+ok test_gene_alpha_cells
+ok test_thin_csr
+ok test_estimators_and_calibration
+[12:39:28] HCC: (12029, 59385), depth mapped 100.0%
+[12:39:28]   B_cell: not eligible (n=416)
+[12:39:44]   CD4_T: n=3305 alpha=1.000 [0.991, 1.009]  gene median 1.001 low/mid/high acc 1.00/1.02/0.99
+[12:39:54]   Endothelial_stromal: n=1137 alpha=0.984 [0.976, 0.993]  gene median 0.984 low/mid/high acc 1.02/0.98/0.97
+[12:40:04]   Hepatocyte: n=1415 alpha=0.990 [0.983, 0.996]  gene median 0.997 low/mid/high acc 1.04/1.00/0.98
+[12:40:15]   Macrophage: n=2079 alpha=0.960 [0.950, 0.969]  gene median 0.972 low/mid/high acc 1.04/0.97/0.94
+[12:40:34]   NK_cytotoxic_T: n=3677 alpha=0.965 [0.958, 0.973]  gene median 0.984 low/mid/high acc 1.16/0.99/0.90
+[12:40:36] COAD: (39398, 59385), depth mapped 100.0%
+[12:40:52]   B_cell: n=3860 alpha=1.061 [1.058, 1.064]  gene median 0.997 low/mid/high acc 0.96/1.00/1.01
+[12:40:55]   Endothelial: n=717 alpha=1.025 [1.018, 1.034]  gene median 0.918 low/mid/high acc 0.90/0.91/0.94
+[12:41:33]   Epithelial: n=10499 alpha=0.991 [0.988, 0.994]  gene median 0.971 low/mid/high acc 1.07/0.96/0.92
+[12:41:57]   Fibroblast: n=14017 alpha=0.993 [0.989, 0.996]  gene median 1.000 low/mid/high acc 1.00/1.01/1.00
+[12:41:58]   Macrophage: n=1434 alpha=0.960 [0.955, 0.965]  gene median 0.975 low/mid/high acc 0.95/0.97/1.00
+[12:42:38]   Mast: n=4966 alpha=0.976 [0.972, 0.979]  gene median 0.955 low/mid/high acc 1.11/0.96/0.91
+[12:42:43]   Other_Myeloid: n=2146 alpha=1.040 [1.037, 1.044]  gene median 1.040 low/mid/high acc 1.02/1.05/1.04
+[12:42:44]   T_NK: n=1759 alpha=0.960 [0.956, 0.964]  gene median 0.977 low/mid/high acc 0.95/0.97/1.00
+[12:43:03] NSCLC: (58112, 19930), depth mapped 100.0%
+[12:43:33]   B_cell: n=10340 alpha=1.002 [1.001, 1.003]  gene median 0.994 low/mid/high acc 1.00/0.99/1.00
+[12:44:04]   Endothelial: n=8444 alpha=0.996 [0.994, 0.997]  gene median 0.991 low/mid/high acc 0.99/0.99/0.99
+[12:44:28]   Epithelial: n=6178 alpha=0.996 [0.994, 0.998]  gene median 0.994 low/mid/high acc 1.01/0.99/0.99
+[12:44:53]   Fibroblast: n=10773 alpha=0.990 [0.989, 0.992]  gene median 1.009 low/mid/high acc 1.04/1.00/1.00
+[12:45:26]   Macrophage: n=9081 alpha=0.985 [0.983, 0.986]  gene median 0.994 low/mid/high acc 1.01/0.99/0.99
+[12:46:12]   T_NK: n=13296 alpha=1.013 [1.011, 1.014]  gene median 1.000 low/mid/high acc 0.97/1.00/1.00
+[12:46:15] done
+[12:46:33] HCC: 2906 cells in 1 files, 26 jobs
+[12:47:58] HCC: full-depth row sums vs stored matrix: max abs diff 0.000
+[12:47:58]   HCC CD4_T: alpha_thin=0.9974 (seeds 0.9970-0.9978); gene median 0.9987
+[12:47:58]   HCC Endothelial_stromal: alpha_thin=0.9962 (seeds 0.9959-0.9965); gene median 0.9985
+[12:47:58]   HCC Hepatocyte: alpha_thin=0.9956 (seeds 0.9951-0.9960); gene median 0.9985
+[12:47:58]   HCC Macrophage: alpha_thin=0.9963 (seeds 0.9958-0.9965); gene median 0.9981
+[12:47:58]   HCC NK_cytotoxic_T: alpha_thin=0.9972 (seeds 0.9968-0.9974); gene median 0.9988
+[12:48:32] COAD: 9861 cells in 6 files, 156 jobs
+[12:52:32] COAD: full-depth row sums vs stored matrix: max abs diff 0.000
+[12:52:32]   COAD B_cell: alpha_thin=0.9966 (seeds 0.9962-0.9970); gene median 0.9987
+[12:52:32]   COAD Endothelial: alpha_thin=0.9957 (seeds 0.9938-0.9966); gene median 0.9971
+[12:52:32]   COAD Epithelial: alpha_thin=0.9960 (seeds 0.9956-0.9963); gene median 0.9992
+[12:52:32]   COAD Fibroblast: alpha_thin=0.9957 (seeds 0.9952-0.9964); gene median 0.9983
+[12:52:32]   COAD Macrophage: alpha_thin=0.9976 (seeds 0.9946-0.9991); gene median 0.9980
+[12:52:32]   COAD Mast: alpha_thin=0.9956 (seeds 0.9954-0.9959); gene median 0.9988
+[12:52:32]   COAD Other_Myeloid: alpha_thin=0.9963 (seeds 0.9961-0.9966); gene median 0.9983
+[12:52:32]   COAD T_NK: alpha_thin=0.9967 (seeds 0.9943-0.9981); gene median 0.9972
+[12:53:04]   NSCLC GSM8069376: 236 cells
+[12:53:38]   NSCLC GSM8069378: 2034 cells
+[12:53:54]   NSCLC GSM8069379: 1068 cells
+[12:54:50]   NSCLC GSM8069380: 4693 cells
+[12:54:53]   NSCLC GSM8069381: 441 cells
+[12:55:01]   NSCLC GSM8069382: 933 cells
+[12:55:10]   NSCLC GSM8069383: 1117 cells
+[12:55:52]   NSCLC GSM8069384: 4008 cells
+[12:55:52] NSCLC: full-depth row sums vs stored matrix: max abs diff 0.000
+[12:55:52]   NSCLC B_cell: alpha_thin=1.0000 (seeds 0.9998-1.0001); gene median 1.0000
+[12:55:52]   NSCLC Endothelial: alpha_thin=1.0001 (seeds 1.0000-1.0002); gene median 1.0000
+[12:55:52]   NSCLC Epithelial: alpha_thin=1.0002 (seeds 0.9999-1.0004); gene median 1.0001
+[12:55:52]   NSCLC Fibroblast: alpha_thin=0.9998 (seeds 0.9996-1.0002); gene median 0.9999
+[12:55:52]   NSCLC Macrophage: alpha_thin=1.0000 (seeds 0.9998-1.0002); gene median 1.0000
+[12:55:52]   NSCLC T_NK: alpha_thin=1.0000 (seeds 0.9998-1.0001); gene median 1.0000
+[12:55:52] done
+[12:56:22] HCC relative alpha_sim=0.6: raw_mean 0.4437  cpm_mean 0.3013  pseudobulk_cpm 0.2843  calibrated 0.3008  alpha_hat~0.596
+[12:56:54] HCC relative alpha_sim=0.8: raw_mean 0.5035  cpm_mean 0.3051  pseudobulk_cpm 0.2740  calibrated 0.3049  alpha_hat~0.798
+[12:57:23] HCC relative alpha_sim=1.0: raw_mean 0.5613  cpm_mean 0.3115  pseudobulk_cpm 0.2624  calibrated 0.3116  alpha_hat~1.000
+[12:57:53] HCC absolute alpha_sim=0.6: raw_mean 0.3852  cpm_mean 0.3682  pseudobulk_cpm 0.3553  calibrated 0.2691  alpha_hat~0.596
+[12:58:24] HCC absolute alpha_sim=0.8: raw_mean 0.4814  cpm_mean 0.3387  pseudobulk_cpm 0.3112  calibrated 0.2945  alpha_hat~0.799
+[12:58:54] HCC absolute alpha_sim=1.0: raw_mean 0.5706  cpm_mean 0.3430  pseudobulk_cpm 0.3010  calibrated 0.3175  alpha_hat~1.000
+[12:59:35] COAD relative alpha_sim=0.6: raw_mean 0.8031  cpm_mean 0.4819  pseudobulk_cpm 0.4232  calibrated 0.4799  alpha_hat~0.596
+[13:00:14] COAD relative alpha_sim=0.8: raw_mean 0.8546  cpm_mean 0.4982  pseudobulk_cpm 0.3996  calibrated 0.4967  alpha_hat~0.797
+[13:00:50] COAD relative alpha_sim=1.0: raw_mean 0.8809  cpm_mean 0.5186  pseudobulk_cpm 0.3703  calibrated 0.5181  alpha_hat~1.000
+[13:01:31] COAD absolute alpha_sim=0.6: raw_mean 0.3084  cpm_mean 0.7723  pseudobulk_cpm 0.7597  calibrated 0.3265  alpha_hat~0.596
+[13:02:12] COAD absolute alpha_sim=0.8: raw_mean 0.5877  cpm_mean 0.6344  pseudobulk_cpm 0.5833  calibrated 0.4288  alpha_hat~0.797
+[13:02:51] COAD absolute alpha_sim=1.0: raw_mean 0.8524  cpm_mean 0.5282  pseudobulk_cpm 0.3869  calibrated 0.5057  alpha_hat~1.000
+[13:03:19] NSCLC relative alpha_sim=0.6: raw_mean 0.3741  cpm_mean 0.3292  pseudobulk_cpm 0.2945  calibrated 0.3278  alpha_hat~0.597
+[13:03:29] NSCLC relative alpha_sim=0.8: raw_mean 0.4564  cpm_mean 0.3420  pseudobulk_cpm 0.2815  calibrated 0.3414  alpha_hat~0.798
+[13:03:39] NSCLC relative alpha_sim=1.0: raw_mean 0.5297  cpm_mean 0.3585  pseudobulk_cpm 0.2648  calibrated 0.3586  alpha_hat~1.000
+[13:03:48] NSCLC absolute alpha_sim=0.6: raw_mean 0.2411  cpm_mean 0.3992  pseudobulk_cpm 0.3741  calibrated 0.2307  alpha_hat~0.597
+[13:03:58] NSCLC absolute alpha_sim=0.8: raw_mean 0.3675  cpm_mean 0.3873  pseudobulk_cpm 0.3401  calibrated 0.2558  alpha_hat~0.798
+[13:04:08] NSCLC absolute alpha_sim=1.0: raw_mean 0.5029  cpm_mean 0.3689  pseudobulk_cpm 0.2810  calibrated 0.3515  alpha_hat~1.000
+[13:04:08] done
+[13:04:09] dataset alpha_hat {'HCC': 0.9840094037183512, 'COAD': 0.9918774166243016, 'NSCLC': 0.9959755870333515}; pooled 0.991
+[13:04:14] HCC done
+[13:04:24] COAD done
+[13:04:49] NSCLC done
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[13:05:07] PBMC: 11920 shared genes, 1338 informative
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[13:05:13] brain: 14892 shared genes, 3462 informative
+[13:06:39] bone_marrow: 10507 shared genes, 856 informative
+[13:06:39] done
+VERDICT: NO-GO
+
+(a) 0/6 groups with alpha < 0.9 and upper CI < 1 (need >= 4): FAIL
+cohort      cell_type  n_cells  alpha_global  alpha_lo  alpha_hi  pass_a
+  COAD     Fibroblast    14017      0.992559  0.989141  0.995953   False
+  COAD     Epithelial    10499      0.991196  0.988014  0.994314   False
+   HCC NK_cytotoxic_T     3677      0.965224  0.957652  0.972689   False
+   HCC          CD4_T     3305      1.000382  0.991323  1.009392   False
+ NSCLC           T_NK    13296      1.012613  1.011453  1.013735   False
+ NSCLC     Fibroblast    10773      0.990401  0.989290  0.991589   False
+
+    sensitivity, all 19 eligible types: 0 pass; lowest/highest-depth type per dataset: 0/6 pass
+(b) simulation, relative truth, alpha_sim < 1: error CP10K 0.3763, calibrated 0.3753, relative gain +0.3% (need >= +20%): FAIL
+    sensitivity, absolute truth: CP10K 0.4834, calibrated 0.3009, gain +37.7%
+(c) dev data: mean |rho(mean depth, share)| calibrated 0.362 vs CP10K 0.495 (PASS); markers calibrated 55/99 vs pooled CPM 59 (need >= 57.8) (FAIL): FAIL

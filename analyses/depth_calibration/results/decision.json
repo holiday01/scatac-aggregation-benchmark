@@ -1,0 +1,55 @@
+{
+ "verdict": "NO-GO",
+ "a": {
+  "passed": false,
+  "n": 0
+ },
+ "b": {
+  "passed": false,
+  "relative": {
+   "raw": 0.5725503274818666,
+   "cp10k": 0.376277677009458,
+   "pooled": 0.3261968772725091,
+   "calibrated": 0.3752580983933192,
+   "rel_gain": 0.0027096441761895957
+  },
+  "absolute": {
+   "raw": 0.39521591816382823,
+   "cp10k": 0.48336041573662725,
+   "pooled": 0.4539264869569834,
+   "calibrated": 0.30092206051083953,
+   "rel_gain": 0.3774375171946113
+  }
+ },
+ "c": {
+  "passed": false,
+  "absrho": {
+   "calibrated": 0.3619,
+   "capped_mean": 0.9413,
+   "cpm_mean": 0.4952,
+   "pseudobulk_cpm": 0.627,
+   "raw_mean": 0.9492
+  },
+  "absrho_med": {
+   "calibrated": 0.5127,
+   "capped_mean": 0.8889,
+   "cpm_mean": 0.5032,
+   "pseudobulk_cpm": 0.6063,
+   "raw_mean": 0.8968
+  },
+  "markers": {
+   "calibrated": 55.0,
+   "capped_mean": 49.0,
+   "cpm_mean": 52.0,
+   "pseudobulk_cpm": 59.0,
+   "raw_mean": 47.0
+  },
+  "total": {
+   "calibrated": 99.0,
+   "capped_mean": 99.0,
+   "cpm_mean": 99.0,
+   "pseudobulk_cpm": 99.0,
+   "raw_mean": 99.0
+  }
+ }
+}

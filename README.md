@@ -20,7 +20,8 @@ scripts/    gene-activity matrix construction from the deposited GEO files
 results/    derived tables that every reported number is computed from,
             including results/revision/
 analyses/   supporting analyses, each with its scripts, tables and a REPORT.md
-data/       accessions and checksums (no data files are stored here)
+data/       accessions and checksums (no data files are stored here, except the GWAS
+            Catalog associations of analyses/gwas_celltype/)
 ```
 
 ## Checking your own matrix
@@ -103,6 +104,10 @@ python3 analyses/independent_markers/01_independent_markers.py      # markers fr
 python3 analyses/rna_sensitivity/01_rna_reference_sensitivity.py   # RNA reference variants; RNA vs ATAC
 python3 analyses/real_bulk/01_real_bulk_deconvolution.py           # real bulk with flow cytometry
 # survey of public datasets (download, matrices, read-outs): run order in analyses/geo_survey/REPORT.md
+bash analyses/depth_calibration/run_all.sh                         # depth dependence of the gene counts
+bash analyses/ga_definitions/run_all.sh                            # gene-activity definitions against RNA
+python3 analyses/gwas_celltype/fetch_gwas.py                       # GWAS Catalog associations (stored copy in gwas/)
+bash analyses/gwas_celltype/run_all.sh                             # blood-trait genes mapped to bone-marrow cell types
 python3 tools/make_figures_v2.py 5                                 # one figure only (here Figure 5)
 ```
 
@@ -133,6 +138,10 @@ nulls, 0–2 for the controlled depth series.
   (`PLAN.md`); it uses the depositors' labels, and for its deposited count matrices per-cell
   coverage is the total deposited count. Analyses added after its first results are marked
   post hoc.
+- The depth-dependence, gene-activity-definition and trait-gene analyses (`analyses/depth_calibration/`,
+  `analyses/ga_definitions/`, `analyses/gwas_celltype/`) also follow plans fixed before they were run,
+  each with its decision rule; `results/decision.txt` in each folder gives the outcome, and analyses
+  run after the decision are marked post hoc.
 - The bone-marrow gene-activity matrix is the one deposited by its authors. It is
   stored log-normalized, and the integer counts are recovered exactly from it
   (see `analyses/normal_tissues/README.md`).

@@ -93,3 +93,9 @@ Files read by `analyses/geo_survey/01_build_survey.py` (directly or through `03_
 | `GSE165837/GSE165837_CARE_ATAC_merged_umap_cluster_labels.tsv.gz` | `eae94da048e1beb59ed386bd6ef4ea6c` |
 | `annotation/gencode.v38lift37.annotation.gtf.gz` | `bacc3ea0adb725b6ad90bb62e040845f` |
 | `annotation/gencode.vM25.annotation.gtf.gz` | `0c38fc4ccbc731a2708fc91e7f1c2efd` |
+
+## GWAS Catalog associations (`analyses/gwas_celltype/`), retrieved 2026-12-03
+
+| file | md5 |
+|---|---|
+| `analyses/gwas_celltype/gwas/associations.tsv` (stored in this repository) | `47f86e45c8c2343bb25ccacd880a2d2e` |

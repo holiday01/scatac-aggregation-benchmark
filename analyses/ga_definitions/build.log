@@ -1,0 +1,15 @@
+[13:56:25] HCC G2 25s
+[13:56:51] HCC G3 26s
+[13:58:07] COAD G2 76s
+[13:59:23] COAD G3 76s
+[14:00:05] PBMC G2 42s
+[14:00:40] PBMC G3 35s
+[14:01:04] brain G2 24s
+[14:01:25] brain G3 21s
+[14:01:47] NSCLC G2
+[14:02:08] NSCLC G3
+[14:02:45] bone_marrow G0 done, 86119 links
+[14:03:18] bone_marrow G1 done, 405957 links
+[14:03:24] bone_marrow G2 done, 16906 links
+[14:03:32] bone_marrow G3 done, 82732 links
+[14:03:32] build done

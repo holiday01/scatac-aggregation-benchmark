@@ -1,0 +1,102 @@
+{
+ "H-A_A1_primary": {
+  "analysis": "a1",
+  "base": "raw_mean",
+  "norms": [
+   "cpm_mean",
+   "pseudobulk_cpm"
+  ],
+  "groups": [
+   "E",
+   "P",
+   "M",
+   "L",
+   "G"
+  ],
+  "correct": {
+   "raw_mean": 3,
+   "cpm_mean": 3,
+   "pseudobulk_cpm": 3
+  },
+  "lodo_wins_of_10": {
+   "cpm_mean": 0,
+   "pseudobulk_cpm": 0
+  },
+  "lodo_replicates": 10,
+  "verdict": "NOT SUPPORTED"
+ },
+ "H-A_A2_secondary": {
+  "analysis": "a2",
+  "base": "raw_mean",
+  "norms": [
+   "cpm_mean",
+   "pseudobulk_cpm"
+  ],
+  "groups": [
+   "E",
+   "P",
+   "M",
+   "L",
+   "G"
+  ],
+  "correct": {
+   "raw_mean": 2,
+   "cpm_mean": 4,
+   "pseudobulk_cpm": 4
+  },
+  "lodo_wins_of_10": {
+   "cpm_mean": 10,
+   "pseudobulk_cpm": 10
+  },
+  "lodo_replicates": 10,
+  "verdict": "SUPPORTED"
+ },
+ "H-B_A1_secondary": {
+  "analysis": "a1",
+  "base": "lognorm_mean",
+  "norms": [
+   "cpm_mean"
+  ],
+  "groups": [
+   "E",
+   "P",
+   "M",
+   "L",
+   "G"
+  ],
+  "correct": {
+   "lognorm_mean": 2,
+   "cpm_mean": 3
+  },
+  "lodo_wins_of_10": {
+   "cpm_mean": 8
+  },
+  "lodo_replicates": 10,
+  "verdict": "SUPPORTED"
+ },
+ "sensitivity_H-A_A1_without_E": {
+  "analysis": "a1",
+  "base": "raw_mean",
+  "norms": [
+   "cpm_mean",
+   "pseudobulk_cpm"
+  ],
+  "groups": [
+   "P",
+   "M",
+   "L",
+   "G"
+  ],
+  "correct": {
+   "raw_mean": 2,
+   "cpm_mean": 2,
+   "pseudobulk_cpm": 2
+  },
+  "lodo_wins_of_10": {
+   "cpm_mean": 0,
+   "pseudobulk_cpm": 0
+  },
+  "lodo_replicates": 10,
+  "verdict": "NOT SUPPORTED"
+ }
+}

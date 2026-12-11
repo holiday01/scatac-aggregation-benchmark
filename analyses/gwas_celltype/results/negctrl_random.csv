@@ -1,0 +1,26 @@
+strategy,group,n_genes,a1_any_sig,a2_top_high3,a2_top_mode
+raw_mean,E,1321,0.512,1.0,pDC
+cpm_mean,E,1321,0.23,0.001,CD4+ T naive
+pseudobulk_cpm,E,1321,0.259,0.0,CD4+ T naive
+lognorm_mean,E,1321,0.313,0.843,MK/E prog
+coverage_matched,E,1321,0.19,0.001,CD8+ T naive
+raw_mean,P,599,0.25,1.0,pDC
+cpm_mean,P,599,0.134,0.001,CD4+ T naive
+pseudobulk_cpm,P,599,0.145,0.0,CD4+ T naive
+lognorm_mean,P,599,0.164,0.593,MK/E prog
+coverage_matched,P,599,0.141,0.002,CD8+ T naive
+raw_mean,M,183,0.053,0.995,pDC
+cpm_mean,M,183,0.022,0.041,CD4+ T naive
+pseudobulk_cpm,M,183,0.032,0.026,CD4+ T naive
+lognorm_mean,M,183,0.036,0.669,MK/E prog
+coverage_matched,M,183,0.023,0.159,CD8+ T naive
+raw_mean,L,141,0.036,0.993,G/M prog
+cpm_mean,L,141,0.023,0.086,Normoblast
+pseudobulk_cpm,L,141,0.024,0.063,Normoblast
+lognorm_mean,L,141,0.018,0.756,MK/E prog
+coverage_matched,L,141,0.029,0.233,CD8+ T naive
+raw_mean,G,383,0.065,1.0,G/M prog
+cpm_mean,G,383,0.039,0.154,CD8+ T naive
+pseudobulk_cpm,G,383,0.035,0.101,CD8+ T naive
+lognorm_mean,G,383,0.051,0.964,MK/E prog
+coverage_matched,G,383,0.041,0.308,CD8+ T naive

@@ -1,0 +1,16 @@
+check,dataset,definition,method,rna_consistency,n
+A,bone_marrow,deposited (Signac),pseudobulk_cpm,0.5290237467018469,758
+A,bone_marrow,deposited (Signac),cpm_mean,0.5303430079155673,758
+A,bone_marrow,G0 (same genes),pseudobulk_cpm,0.4525065963060686,758
+A,bone_marrow,G0 (same genes),cpm_mean,0.44063324538258575,758
+A,bone_marrow,G1 (same genes),pseudobulk_cpm,0.44327176781002636,758
+A,bone_marrow,G1 (same genes),cpm_mean,0.43535620052770446,758
+A,bone_marrow,G2 (same genes),pseudobulk_cpm,0.39577836411609496,758
+A,bone_marrow,G2 (same genes),cpm_mean,0.37994722955145116,758
+A,bone_marrow,G3 (same genes),pseudobulk_cpm,0.4525065963060686,758
+A,bone_marrow,G3 (same genes),cpm_mean,0.44063324538258575,758
+B,bone_marrow donor split,"split 0: best G0 0.353, G4 0.383",pseudobulk_cpm,0.03082851637764933,1038
+B,bone_marrow donor split,"split 1: best G0 0.340, G4 0.388",pseudobulk_cpm,0.047804878048780475,1025
+B,bone_marrow donor split,"split 2: best G1 0.474, G4 0.533",pseudobulk_cpm,0.059350503919372966,893
+B,bone_marrow donor split,"split 3: best G1 0.429, G4 0.455",pseudobulk_cpm,0.02525832376578646,871
+B,bone_marrow donor split,"split 4: best G1 0.454, G4 0.507",pseudobulk_cpm,0.05359179019384269,877

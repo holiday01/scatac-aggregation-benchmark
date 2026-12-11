@@ -1,0 +1,29 @@
+ok test_identity
+ok test_fisher
+ok test_bh
+ok test_planted
+ok test_coverage_pull
+ok test_genes
+[04:58:13] universe 17612 genes
+[04:58:13] sizes primary {'E': 1321, 'P': 599, 'M': 183, 'L': 141, 'G': 383} shared {'E': 2195, 'P': 1323, 'M': 707, 'L': 716, 'G': 1155} height 170
+[04:58:32] full done
+[04:58:49] LODO 10886 types 22
+[04:59:07] LODO 11466 types 22
+[04:59:26] LODO 12710 types 22
+[04:59:44] LODO 13272 types 22
+[04:59:58] LODO 15078 types 22
+[05:00:15] LODO 16710 types 22
+[05:00:31] LODO 18303 types 22
+[05:00:48] LODO 19593 types 22
+[05:01:06] LODO 28045 types 22
+[05:01:23] LODO 28483 types 22
+[05:01:27] N2 E
+[05:01:31] N2 P
+[05:01:35] N2 M
+[05:01:39] N2 L
+[05:01:43] N2 G
+H-A_A1_primary: NOT SUPPORTED  correct={'raw_mean': 3, 'cpm_mean': 3, 'pseudobulk_cpm': 3}  LODO wins={'cpm_mean': 0, 'pseudobulk_cpm': 0}
+H-A_A2_secondary: SUPPORTED  correct={'raw_mean': 2, 'cpm_mean': 4, 'pseudobulk_cpm': 4}  LODO wins={'cpm_mean': 10, 'pseudobulk_cpm': 10}
+H-B_A1_secondary: SUPPORTED  correct={'lognorm_mean': 2, 'cpm_mean': 3}  LODO wins={'cpm_mean': 8}
+sensitivity_H-A_A1_without_E: NOT SUPPORTED  correct={'raw_mean': 2, 'cpm_mean': 2, 'pseudobulk_cpm': 2}  LODO wins={'cpm_mean': 0, 'pseudobulk_cpm': 0}
+ALL_DONE

@@ -1,5 +1,23 @@
 # Changelog
 
+## 1.3.0 — 2026-12-11
+
+Analyses of the practical-guide version of the article; earlier code and result tables unchanged.
+
+- `analyses/depth_calibration/`: depth dependence of the gene counts and a depth-calibrated mean
+  (plan fixed before running; decision: no exponent below 0.9, no-go).
+- `analyses/ga_definitions/`: four gene-activity definitions against RNA (plan fixed before running;
+  decision: no definition better than the gene body plus 2 kb), the deposited bone-marrow matrix
+  against peak-based rebuilds (post hoc) and a circular upper bound from RNA-trained peak links.
+- `analyses/gwas_celltype/`: blood-cell trait genes (GWAS Catalog, UK Biobank) mapped to bone-marrow
+  cell types under each strategy, with height and random gene sets as negative controls (plan fixed
+  before the associations were retrieved); the retrieved associations are stored in `gwas/`.
+- `analyses/error_decomposition/`: diagnostic of gene-to-type assignment errors (plan fixed before
+  running; not reported in the article); `edlib.py` is used by `ga_definitions/`.
+- Paths in these folders resolve inside the repository (`tools/`, label files); data under
+  `$SCRNA_ATAC_BASE`, GENCODE v38 from `$GENCODE_GTF`. Plans, reports and logs are unchanged.
+- `data/`: GWAS Catalog accessions and checksum; README, CITATION.cff and .zenodo.json updated.
+
 ## 1.2.0 — 2026-11-30
 
 The two checks of the article as a reusable function; analysis code and result tables unchanged.

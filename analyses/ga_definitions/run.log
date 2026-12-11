@@ -1,0 +1,64 @@
+[14:04:10] HCC: 22/22 panel genes in all definitions
+[14:04:47] COAD: 41/41 panel genes in all definitions
+[14:06:05] NSCLC: 36/36 panel genes in all definitions
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[14:06:08] PBMC: 11209 cells, 8 types
+[14:06:27] PBMC: 11129 shared genes, 1213 informative, markers 51
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[14:06:32] PBMC: links ready, 11103 genes with candidate peaks
+[14:06:34]   PBMC split 0: 1256 informative genes, 97624 links, G0 0.613  G1 0.631  G2 0.525  G3 0.593  G4 0.649
+[14:06:36]   PBMC split 1: 1259 informative genes, 98318 links, G0 0.598  G1 0.608  G2 0.522  G3 0.581  G4 0.635
+[14:06:38]   PBMC split 2: 1256 informative genes, 97915 links, G0 0.607  G1 0.628  G2 0.527  G3 0.595  G4 0.658
+[14:06:40]   PBMC split 3: 1269 informative genes, 97786 links, G0 0.613  G1 0.625  G2 0.522  G3 0.585  G4 0.631
+[14:06:42]   PBMC split 4: 1261 informative genes, 98041 links, G0 0.623  G1 0.626  G2 0.522  G3 0.595  G4 0.630
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[14:06:43] brain: 2901 cells, 5 types
+[14:06:49] brain: 13427 shared genes, 2956 informative, markers 38
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+/home/holiday01/.pyenv/versions/3.11.9/lib/python3.11/site-packages/anndata/_core/anndata.py:1825: UserWarning: Variable names are not unique. To make them unique, call `.var_names_make_unique`.
+  utils.warn_names_duplicates("var")
+[14:06:52] brain: links ready, 13401 genes with candidate peaks
+[14:06:53]   brain split 0: 3126 informative genes, 97774 links, G0 0.708  G1 0.714  G2 0.636  G3 0.702  G4 0.763
+[14:06:53]   brain split 1: 3104 informative genes, 97682 links, G0 0.722  G1 0.729  G2 0.640  G3 0.718  G4 0.774
+[14:06:54]   brain split 2: 3135 informative genes, 97391 links, G0 0.706  G1 0.718  G2 0.635  G3 0.704  G4 0.762
+[14:06:55]   brain split 3: 3180 informative genes, 97458 links, G0 0.706  G1 0.709  G2 0.618  G3 0.701  G4 0.764
+[14:06:55]   brain split 4: 3148 informative genes, 98085 links, G0 0.706  G1 0.716  G2 0.632  G3 0.706  G4 0.766
+[14:07:17] bone_marrow: 69249 cells, 22 types
+[14:07:48] bone_marrow: 9788 shared genes, 786 informative, markers 0
+[14:08:14] bone_marrow: links ready, 9788 genes with candidate peaks
+[14:08:20]   bone_marrow split 0: 893 informative genes, 54535 links, G0 0.410  G1 0.418  G2 0.377  G3 0.409  G4 0.457
+[14:08:26]   bone_marrow split 1: 920 informative genes, 54557 links, G0 0.418  G1 0.427  G2 0.360  G3 0.423  G4 0.490
+[14:08:33]   bone_marrow split 2: 900 informative genes, 54577 links, G0 0.409  G1 0.401  G2 0.336  G3 0.408  G4 0.466
+[14:08:39]   bone_marrow split 3: 890 informative genes, 54649 links, G0 0.387  G1 0.390  G2 0.342  G3 0.393  G4 0.444
+[14:08:46]   bone_marrow split 4: 900 informative genes, 54793 links, G0 0.408  G1 0.418  G2 0.370  G3 0.402  G4 0.459
+[14:08:46] done
+DEFINITION VERDICT: no definition is better than G0
+definition  sets_won  gain_PBMC  gain_brain  gain_bone_marrow  mean_gain  dev_markers  dev_markers_g0  marker_ok  BETTER
+        G1         0     0.0165      0.0108           -0.0089     0.0061           58              59       True   False
+        G2         0    -0.0890     -0.0724           -0.0483    -0.0699           49              59      False   False
+        G3         0    -0.0247     -0.0007            0.0000    -0.0085           58              59       True   False
+
+HEADROOM (supervised peak links, held-out half; G4 minus best of G0-G3): a learned link has room (2/3 sets)
+    dataset        definition         method  acc_mean  acc_min  acc_max
+       PBMC G4_minus_best(G1) pseudobulk_cpm    0.0167   0.0038   0.0292
+      brain G4_minus_best(G1) pseudobulk_cpm    0.0488   0.0416   0.0561
+bone_marrow G4_minus_best(G1) pseudobulk_cpm    0.0524   0.0375   0.0662
+
+scores (pooled CPM):
+           markers_correct                         rna_consistency                   
+dataset               COAD   HCC NSCLC  PBMC brain            PBMC bone_marrow  brain
+definition                                                                           
+G0                    16.0  20.0  23.0  41.0  36.0           0.646       0.452  0.741
+G1                    14.0  21.0  23.0  40.0  37.0           0.662       0.443  0.752
+G2                    11.0  18.0  20.0  41.0  31.0           0.556       0.403  0.668
+G3                    16.0  19.0  23.0  40.0  35.0           0.621       0.452  0.740
